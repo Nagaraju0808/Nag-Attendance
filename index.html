@@ -645,6 +645,59 @@ a{color:var(--ink)}
 /* Ink dots burst from the 75% marker when you cross it */
 .ink-dot{position:fixed;border-radius:50%;pointer-events:none;z-index:4000}
 
+/* ═══════════ Semester results ═══════════ */
+.res-summary .hero-pct{font-size:64px}
+.res-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.res-stats b{display:block;font-size:1.4rem;font-weight:800;line-height:1.2}
+.res-stats span{font-size:0.82rem;color:var(--muted);font-weight:600}
+.res-sem{padding:0;overflow:hidden}
+.res-sem-head{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border:none;background:none;text-align:left;min-height:72px}
+.res-sem-head:hover{background:var(--card-2)}
+.res-sem-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.res-sem-meta{font-size:0.82rem;color:var(--muted);font-weight:600;margin-top:2px}
+.res-sgpa{margin-left:auto;text-align:right;flex-shrink:0}
+.res-sgpa b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1}
+.res-sgpa span{font-size:0.75rem;color:var(--muted);font-weight:700}
+.res-sem-head .chev{transition:transform .25s var(--ease-out,ease);color:var(--muted)}
+.res-sem.open .res-sem-head .chev{transform:rotate(180deg)}
+.res-sem-body{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
+.res-sem.open .res-sem-body{display:block;animation:fadeIn .2s ease}
+.res-table{width:100%;border-collapse:collapse;margin-top:14px}
+.res-table th{font-size:0.78rem;color:var(--muted);font-weight:700;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.res-table td{padding:8px;border-bottom:1px solid var(--line);font-size:0.9rem;vertical-align:middle}
+.res-table tr:last-child td{border-bottom:none}
+.res-table .num{text-align:right;font-weight:700}
+.res-table .code{font-weight:700;white-space:nowrap}
+.res-grade{min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:800;min-width:72px}
+.res-grade.bad{border-color:var(--risk);color:var(--risk-text);background:var(--risk-bg)}
+.res-row-actions{display:flex;gap:4px;justify-content:flex-end}
+.res-row-actions .icon-btn{width:40px;height:40px}
+.res-sem-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.g-green{color:var(--safe-text)} .g-blue{color:var(--ink)} .g-amber{color:var(--warn-text)} .g-red{color:var(--risk-text)}
+.res-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;color:var(--muted);font-weight:600;margin-top:10px}
+.res-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.res-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res-form-grid .full{grid-column:1 / -1}
+.res-error{color:var(--risk-text);font-size:0.85rem;font-weight:700;margin-top:4px;min-height:1.2em}
+@media (max-width:600px){
+  .res-summary .hero-pct{font-size:56px}
+  .res-table thead{display:none}
+  .res-table,.res-table tbody,.res-table tr,.res-table td{display:block;width:100%}
+  .res-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .res-table tr:last-child{border-bottom:none}
+  .res-table td{border:none;padding:0}
+  .res-table td.c-name{grid-column:1;font-weight:700}
+  .res-table td.c-code{grid-column:1;grid-row:2;font-size:0.82rem;color:var(--muted)}
+  .res-table td.c-grade{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .res-table td.c-cred,.res-table td.c-pts{grid-column:1;font-size:0.82rem;color:var(--muted);text-align:left;font-weight:600}
+  .res-table td.c-cred{grid-row:3}
+  .res-table td.c-pts{grid-row:4}
+  .res-table td.c-cred::before{content:'Credits: '}
+  .res-table td.c-pts::before{content:'Points: '}
+  .res-table td.c-act{grid-column:2;grid-row:3 / span 2;align-self:center}
+  .res-form-grid{grid-template-columns:1fr}
+}
+
 /* ═══════════ Responsive ═══════════ */
 @media (max-width:1100px){
   .insights-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -755,6 +808,7 @@ a{color:var(--ink)}
     <div class="nav-label">Analytics</div>
     <button class="nav-item" data-page="analytics" onclick="navigate('analytics')"><span class="ms" aria-hidden="true">bar_chart</span>Subject analytics</button>
     <button class="nav-item" data-page="history" onclick="navigate('history')"><span class="ms" aria-hidden="true">history</span>History</button>
+    <button class="nav-item" data-page="results" onclick="navigate('results')"><span class="ms" aria-hidden="true">school</span>Results</button>
     <div class="nav-label">System</div>
     <button class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="ms" aria-hidden="true">settings</span>Settings</button>
   </div>
@@ -1026,6 +1080,54 @@ a{color:var(--ink)}
   </div>
 </section>
 
+<!-- ═══════════ RESULTS ═══════════ -->
+<section id="section-results" class="section" aria-labelledby="res-title">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" id="res-title">Semester results</h1>
+      <p class="page-sub">SGPA per semester and your overall CGPA</p>
+    </div>
+    <button class="btn btn-primary" onclick="openSemesterResultModal()"><span class="ms" aria-hidden="true">add</span>Add semester</button>
+  </div>
+
+  <div class="card hero res-summary" style="margin-bottom:16px">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label">Overall CGPA</div>
+        <div class="hero-pct" id="res-cgpa">–</div>
+      </div>
+      <span class="chip" id="res-backlog-chip"></span>
+    </div>
+    <div class="res-stats">
+      <div><b id="res-credits">0</b><span>Credits earned</span></div>
+      <div><b id="res-sem-count">0</b><span>Semesters</span></div>
+      <div><b id="res-backlogs">0</b><span>Backlogs</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="res-chart-card" style="margin-bottom:16px;display:none">
+    <div class="section-actions" style="margin-bottom:6px"><span class="section-h"><span class="ms" aria-hidden="true">insights</span>SGPA by semester</span></div>
+    <div class="chart-container" style="height:260px"><canvas id="resultsChart" role="img" aria-label="Bar chart of SGPA by semester with cumulative CGPA line"></canvas></div>
+    <div class="res-legend">
+      <span><i class="bg-safe"></i>8.5 and above</span>
+      <span><i style="background:var(--ink)"></i>7 – 8.49</span>
+      <span><i class="bg-warn"></i>6 – 6.99</span>
+      <span><i class="bg-risk"></i>Below 6</span>
+    </div>
+  </div>
+
+  <div id="res-sem-list" class="stack"></div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="section-actions"><span class="section-h"><span class="ms" aria-hidden="true">backup</span>Backup results</span></div>
+    <p class="card-sub">Results are saved on this device only. Export a JSON backup to keep them safe or move them to another phone.</p>
+    <div class="btn-row">
+      <button class="btn" onclick="exportResults()"><span class="ms" aria-hidden="true">download</span>Export results (JSON)</button>
+      <button class="btn" onclick="importResults()"><span class="ms" aria-hidden="true">upload</span>Import results (JSON)</button>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ SETTINGS ═══════════ -->
 <section id="section-settings" class="section" aria-labelledby="set-title">
   <div class="page-header">
@@ -1134,6 +1236,7 @@ a{color:var(--ink)}
   <button class="bnav-item" onclick="navigate('calendar')" data-page="calendar"><span class="bnav-icon"><span class="ms" aria-hidden="true">calendar_month</span></span><span>Calendar</span></button>
   <button class="bnav-item" onclick="navigate('analytics')" data-page="analytics"><span class="bnav-icon"><span class="ms" aria-hidden="true">bar_chart</span></span><span>Analytics</span></button>
   <button class="bnav-item" onclick="navigate('history')" data-page="history"><span class="bnav-icon"><span class="ms" aria-hidden="true">history</span></span><span>History</span></button>
+  <button class="bnav-item" onclick="navigate('results')" data-page="results"><span class="bnav-icon"><span class="ms" aria-hidden="true">school</span></span><span>Results</span></button>
 </nav>
 
 <!-- ═══════════ WIZARD OVERLAY ═══════════ -->
@@ -1209,6 +1312,14 @@ a{color:var(--ink)}
 <div id="toast" aria-live="polite" role="status"></div>
 
 <script>
+// ══════════════════════════════════════════
+//  RESULTS CONFIG — edit grade points here (10-point scale)
+// ══════════════════════════════════════════
+const GRADE_POINTS = { 'O': 10, 'A+': 9, 'A': 8, 'B+': 7, 'B': 6, 'C': 5, 'F': 0, 'Ab': 0 };
+const BACKLOG_GRADES = ['F', 'Ab'];          // grades that mark a semester as "Backlog"
+const LS_RESULTS = 'semResults';             // localStorage key (separate from attendance data)
+const MAX_SEMESTERS = 8;
+
 // ══════════════════════════════════════════
 //  CONSTANTS — FALLBACK DEFAULTS (legacy semester)
 // ══════════════════════════════════════════
@@ -2025,6 +2136,7 @@ function rerenderCurrentPage() {
   else if (currentPage === 'timetable') renderTimetable();
   else if (currentPage === 'calendar') renderCalendar();
   else if (currentPage === 'analytics') renderAnalytics();
+  else if (currentPage === 'results') renderResults();
   else if (currentPage === 'history') renderHistory();
   else if (currentPage === 'settings') renderSettings();
 }
@@ -2223,6 +2335,7 @@ function navigate(page) {
   if (page === 'analytics')  renderAnalytics();
   if (page === 'history')    renderHistory();
   if (page === 'settings')   renderSettings();
+  if (page === 'results')    renderResults();
   indexEnterCards(page);
 }
 // Old keyboard-shortcut code called showSection(); keep it working.
@@ -2997,6 +3110,7 @@ const thresholdLinePlugin = {
 function refreshChartsForTheme() {
   Object.keys(charts).forEach(k => { try { charts[k] && charts[k].destroy(); } catch (e) {} delete charts[k]; });
   if (currentPage === 'analytics') renderAnalytics();
+  if (currentPage === 'results') renderResults();
 }
 
 function renderAnalytics() {
@@ -4182,6 +4296,7 @@ function initKeyboardShortcuts() {
       case '5': e.preventDefault(); showSection('analytics'); break;
       case '6': e.preventDefault(); showSection('history'); break;
       case '7': e.preventDefault(); showSection('settings'); break;
+      case '8': e.preventDefault(); showSection('results'); break;
       case '?': e.preventDefault(); showKeyboardHelp(); break;
     }
     if (e.ctrlKey && e.key === 's') {
@@ -4205,6 +4320,7 @@ function showKeyboardHelp() {
     <div class="kbd-row"><span class="kbd-key">5</span><span class="kbd-desc">Analytics</span></div>
     <div class="kbd-row"><span class="kbd-key">6</span><span class="kbd-desc">History</span></div>
     <div class="kbd-row"><span class="kbd-key">7</span><span class="kbd-desc">Settings</span></div>
+    <div class="kbd-row"><span class="kbd-key">8</span><span class="kbd-desc">Results</span></div>
     <div class="kbd-row"><span class="kbd-key">Ctrl+S</span><span class="kbd-desc">Save attendance (Mark page)</span></div>
     <div class="kbd-row"><span class="kbd-key">?</span><span class="kbd-desc">Show or hide this help</span></div>
     <button class="btn btn-block" style="margin-top:16px" onclick="this.closest('.kbd-modal').remove()">Close</button>
@@ -4225,6 +4341,323 @@ function registerSW() {
     }).catch(err => console.warn('SW registration failed:', err));
   }
 }
+
+// ══════════════════════════════════════════
+//  SEMESTER RESULTS (SGPA / CGPA) — stored in localStorage[LS_RESULTS]
+// ══════════════════════════════════════════
+let semResults = { version: 1, semesters: [] };
+const resOpen = new Set();
+
+function _resId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function loadResults() {
+  try {
+    const raw = localStorage.getItem(LS_RESULTS);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && Array.isArray(parsed.semesters)) semResults = { version: 1, semesters: parsed.semesters };
+  } catch (e) { console.warn('Could not read saved results', e); }
+}
+function saveResults() {
+  try { localStorage.setItem(LS_RESULTS, JSON.stringify(semResults)); return true; }
+  catch (e) { showToast('Could not save results on this device: ' + e.message, 'error'); return false; }
+}
+
+// ── Calculations ──
+function gradePoint(g) { return GRADE_POINTS[g] ?? 0; }
+function semesterStats(sem) {
+  let credits = 0, weighted = 0, earned = 0, backlogs = 0;
+  sem.subjects.forEach(s => {
+    const c = Number(s.credits) || 0;
+    credits += c; weighted += c * gradePoint(s.grade);
+    if (BACKLOG_GRADES.includes(s.grade)) backlogs++; else earned += c;
+  });
+  const sgpa = credits > 0 ? Math.round((weighted / credits) * 100) / 100 : null;
+  return { credits, weighted, earned, backlogs, sgpa };
+}
+function overallResults() {
+  const sems = [...semResults.semesters].sort((a, b) => a.sem - b.sem);
+  let credits = 0, weighted = 0, earned = 0, backlogs = 0;
+  const trend = [];
+  sems.forEach(s => {
+    const st = semesterStats(s);
+    credits += st.credits; weighted += st.weighted; earned += st.earned; backlogs += st.backlogs;
+    trend.push({ sem: s.sem, sgpa: st.sgpa, cgpa: credits > 0 ? Math.round((weighted / credits) * 100) / 100 : null });
+  });
+  const cgpa = credits > 0 ? Math.round((weighted / credits) * 100) / 100 : null;
+  return { sems, cgpa, credits, earned, backlogs, trend };
+}
+// ≥ 8.5 green, 7–8.49 blue, 6–6.99 amber, < 6 red
+function gpaBand(v) { if (v == null) return 'muted'; return v >= 8.5 ? 'green' : v >= 7 ? 'blue' : v >= 6 ? 'amber' : 'red'; }
+function gpaColor(v) { return { green: cssVar('--safe'), blue: cssVar('--ink'), amber: cssVar('--warn'), red: cssVar('--risk'), muted: cssVar('--muted') }[gpaBand(v)]; }
+const fmtGpa = v => v == null ? '–' : v.toFixed(2);
+const fmtNum = n => Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+
+// ── Rendering ──
+function renderResults() {
+  const o = overallResults();
+  const cg = document.getElementById('res-cgpa');
+  if (o.cgpa == null) cg.textContent = '–';
+  else if (typeof countTo === 'function') countTo(cg, 'cgpa', o.cgpa, 2); else cg.textContent = fmtGpa(o.cgpa);
+  cg.className = 'hero-pct' + (o.cgpa == null ? '' : ' g-' + gpaBand(o.cgpa));
+  document.getElementById('res-credits').textContent = fmtNum(o.earned);
+  document.getElementById('res-sem-count').textContent = o.sems.length;
+  const bl = document.getElementById('res-backlogs');
+  bl.textContent = o.backlogs; bl.className = o.backlogs > 0 ? 't-risk' : '';
+  const chip = document.getElementById('res-backlog-chip');
+  if (o.sems.length === 0) { chip.className = 'chip'; chip.innerHTML = 'No results yet'; }
+  else if (o.backlogs > 0) { chip.className = 'chip chip-risk'; chip.innerHTML = `${ic('error')} ${o.backlogs} backlog${o.backlogs !== 1 ? 's' : ''}`; }
+  else { chip.className = 'chip chip-safe'; chip.innerHTML = `${ic('check_circle')} All clear`; }
+
+  const list = document.getElementById('res-sem-list');
+  if (o.sems.length === 0) {
+    list.innerHTML = `<div class="card"><div class="no-class-msg" style="padding:24px 8px"><span class="icon">${ic('school')}</span><h3>No semesters yet</h3><p>Add a semester, then its subjects and grades, to see your SGPA and CGPA.</p><button class="btn btn-primary" style="margin-top:14px" onclick="openSemesterResultModal()">${ic('add')} Add semester</button></div></div>`;
+  } else {
+    list.innerHTML = o.sems.map(sem => {
+      const st = semesterStats(sem);
+      const open = resOpen.has(sem.id);
+      const rows = [...sem.subjects].map(s => {
+        const bad = BACKLOG_GRADES.includes(s.grade);
+        return `<tr>
+          <td class="code c-code">${escapeHTML(s.code)}</td>
+          <td class="c-name">${escapeHTML(s.name)}</td>
+          <td class="num c-cred">${fmtNum(Number(s.credits))}</td>
+          <td class="c-grade"><label class="sr-only" for="g-${s.id}">Grade for ${escapeHTML(s.code)}</label>
+            <select id="g-${s.id}" class="res-grade ${bad ? 'bad' : ''}" onchange="setSubjectGrade('${sem.id}','${s.id}',this.value)">
+              ${Object.keys(GRADE_POINTS).map(g => `<option value="${escapeHTML(g)}" ${g === s.grade ? 'selected' : ''}>${escapeHTML(g)}</option>`).join('')}
+            </select></td>
+          <td class="num c-pts">${fmtNum(Number(s.credits) * gradePoint(s.grade))}</td>
+          <td class="c-act"><div class="res-row-actions">
+            <button class="icon-btn" onclick="openSubjectResultModal('${sem.id}','${s.id}')" aria-label="Edit ${escapeHTML(s.code)}" title="Edit">${ic('edit')}</button>
+            <button class="icon-btn" onclick="deleteSubjectResult('${sem.id}','${s.id}')" aria-label="Delete ${escapeHTML(s.code)}" title="Delete" style="color:var(--risk-text)">${ic('delete')}</button>
+          </div></td>
+        </tr>`;
+      }).join('');
+      return `<div class="card res-sem ${open ? 'open' : ''}" id="res-sem-${sem.id}">
+        <button class="res-sem-head" aria-expanded="${open}" aria-controls="res-body-${sem.id}" onclick="toggleResultSemester('${sem.id}')">
+          <div style="min-width:0">
+            <div class="res-sem-title">Semester ${sem.sem}${st.backlogs > 0 ? ` <span class="chip chip-risk">${ic('error')} Backlog</span>` : ''}</div>
+            <div class="res-sem-meta">${sem.subjects.length} subject${sem.subjects.length !== 1 ? 's' : ''} · ${fmtNum(st.credits)} credits${st.backlogs > 0 ? ` · ${st.backlogs} backlog${st.backlogs !== 1 ? 's' : ''}` : ''}</div>
+          </div>
+          <div class="res-sgpa"><b class="g-${gpaBand(st.sgpa)}">${fmtGpa(st.sgpa)}</b><span>SGPA</span></div>
+          ${ic('expand_more', 'chev')}
+        </button>
+        <div class="res-sem-body" id="res-body-${sem.id}">
+          ${sem.subjects.length ? `<table class="res-table">
+            <thead><tr><th>Code</th><th>Subject</th><th style="text-align:right">Credits</th><th>Grade</th><th style="text-align:right">Points</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>` : '<div class="empty">No subjects yet. Add one below.</div>'}
+          <div class="res-sem-actions">
+            <button class="btn btn-soft" onclick="openSubjectResultModal('${sem.id}')">${ic('add')} Add subject</button>
+            <button class="btn" onclick="openSemesterResultModal('${sem.id}')">${ic('edit')} Edit semester</button>
+            <button class="btn btn-danger" onclick="deleteSemesterResult('${sem.id}')">${ic('delete')} Delete semester</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  renderResultsChart(o);
+}
+
+function renderResultsChart(o) {
+  const card = document.getElementById('res-chart-card');
+  const pts = o.trend.filter(t => t.sgpa != null);
+  if (pts.length === 0 || typeof Chart === 'undefined') { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const col = chartColors();
+  const labels = pts.map(t => `Sem ${t.sem}`);
+  const data = { labels, datasets: [
+    { type: 'bar', label: 'SGPA', data: pts.map(t => t.sgpa), backgroundColor: pts.map(t => gpaColor(t.sgpa)), borderWidth: 0, borderRadius: 6, maxBarThickness: 48, order: 2 },
+    { type: 'line', label: 'CGPA', data: pts.map(t => t.cgpa), borderColor: col.body, backgroundColor: col.body, borderWidth: 2, pointRadius: 3.5, pointHoverRadius: 5, tension: 0.3, fill: false, order: 1 }
+  ] };
+  if (charts.results) { charts.results.data = data; charts.results.update(); return; }
+  charts.results = new Chart(document.getElementById('resultsChart').getContext('2d'), {
+    data,
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      scales: { y: { min: 0, max: 10, ticks: { stepSize: 2, color: col.text, font: { family: 'Manrope' } }, grid: { color: col.grid }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { color: col.text, font: { family: 'Manrope' } }, border: { color: col.grid } } },
+      plugins: { legend: { position: 'bottom', labels: { color: col.text, font: { family: 'Manrope', size: 11 }, usePointStyle: true, boxWidth: 10, boxHeight: 10 } },
+        tooltip: { backgroundColor: col.body, titleColor: col.card, bodyColor: col.card, callbacks: { label: c => ` ${c.dataset.label}: ${Number(c.raw).toFixed(2)}` } } } }
+  });
+}
+
+function toggleResultSemester(id) {
+  if (resOpen.has(id)) resOpen.delete(id); else resOpen.add(id);
+  const card = document.getElementById('res-sem-' + id);
+  if (card) { card.classList.toggle('open', resOpen.has(id)); card.querySelector('.res-sem-head').setAttribute('aria-expanded', resOpen.has(id)); }
+}
+function setSubjectGrade(semId, subId, grade) {
+  if (!(grade in GRADE_POINTS)) return;
+  const sem = semResults.semesters.find(s => s.id === semId); if (!sem) return;
+  const sub = sem.subjects.find(s => s.id === subId); if (!sub) return;
+  sub.grade = grade;
+  if (saveResults()) renderResults();
+}
+
+// ── Dialogs (built with the app's existing modal styles) ──
+function _resDialog(title, icon, bodyHTML, confirmLabel, onConfirm, danger = false) {
+  const m = document.createElement('div');
+  m.className = 'confirm-delete-modal';
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'res-dlg-title');
+  m.innerHTML = `<div class="holiday-modal-box">
+    <div class="holiday-modal-header"><h3 id="res-dlg-title">${ic(icon)} ${title}</h3>
+      <button class="holiday-modal-close" data-close aria-label="Close">${ic('close')}</button></div>
+    <div class="holiday-modal-body">${bodyHTML}<div class="res-error" id="res-dlg-error" role="alert"></div></div>
+    <div class="holiday-modal-footer">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn ${danger ? 'btn-danger-solid' : 'btn-primary'}" data-ok>${confirmLabel}</button>
+    </div></div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.querySelectorAll('[data-close]').forEach(b => b.onclick = close);
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') m.querySelector('[data-ok]').click(); });
+  m.querySelector('[data-ok]').onclick = () => {
+    const err = onConfirm(m);
+    if (err) { m.querySelector('#res-dlg-error').textContent = err; } else close();
+  };
+  setTimeout(() => (m.querySelector('input,select') || m.querySelector('[data-ok]')).focus(), 50);
+  return m;
+}
+
+function openSemesterResultModal(semId) {
+  const editing = semId ? semResults.semesters.find(s => s.id === semId) : null;
+  const used = semResults.semesters.filter(s => s !== editing).map(s => s.sem);
+  const free = [...Array(MAX_SEMESTERS)].map((_, i) => i + 1).filter(n => !used.includes(n));
+  if (!editing && free.length === 0) { showToast(`All ${MAX_SEMESTERS} semesters are already added`, 'info'); return; }
+  const current = editing ? editing.sem : free[0];
+  _resDialog(editing ? `Edit semester ${editing.sem}` : 'Add semester', 'school',
+    `<div class="wizard-field"><label class="wizard-label" for="res-sem-no">Semester</label>
+      <select id="res-sem-no" class="cute-input">${free.map(n => `<option value="${n}" ${n === current ? 'selected' : ''}>Semester ${n}</option>`).join('')}</select></div>`,
+    editing ? 'Save' : 'Add semester',
+    m => {
+      const n = parseInt(m.querySelector('#res-sem-no').value);
+      if (!(n >= 1 && n <= MAX_SEMESTERS)) return 'Pick a semester from 1 to 8';
+      if (semResults.semesters.some(s => s !== editing && s.sem === n)) return `Semester ${n} already exists`;
+      if (editing) editing.sem = n;
+      else { const s = { id: _resId(), sem: n, subjects: [] }; semResults.semesters.push(s); resOpen.add(s.id); }
+      if (!saveResults()) return 'Could not save on this device';
+      renderResults();
+      showToast(editing ? 'Semester updated' : `Semester ${n} added`, 'success');
+      return null;
+    });
+}
+
+function deleteSemesterResult(semId) {
+  const sem = semResults.semesters.find(s => s.id === semId); if (!sem) return;
+  const st = semesterStats(sem);
+  _resDialog(`Delete semester ${sem.sem}?`, 'delete',
+    `<p style="color:var(--muted);line-height:1.5">This deletes <strong style="color:var(--text)">Semester ${sem.sem}</strong> and its ${sem.subjects.length} subject${sem.subjects.length !== 1 ? 's' : ''} (${fmtNum(st.credits)} credits, SGPA ${fmtGpa(st.sgpa)}) from this device. Your CGPA will be recalculated. Attendance data is not affected.</p>`,
+    'Delete semester',
+    () => {
+      semResults.semesters = semResults.semesters.filter(s => s.id !== semId);
+      resOpen.delete(semId);
+      if (!saveResults()) return 'Could not save on this device';
+      renderResults(); showToast(`Semester ${sem.sem} deleted`, 'info'); return null;
+    }, true);
+}
+
+function openSubjectResultModal(semId, subId) {
+  const sem = semResults.semesters.find(s => s.id === semId); if (!sem) return;
+  const sub = subId ? sem.subjects.find(s => s.id === subId) : null;
+  _resDialog(sub ? `Edit ${escapeHTML(sub.code)}` : `Add subject · Semester ${sem.sem}`, 'menu_book',
+    `<div class="res-form-grid">
+      <div class="wizard-field"><label class="wizard-label" for="res-code">Subject code</label>
+        <input id="res-code" class="cute-input" type="text" maxlength="20" autocomplete="off" placeholder="e.g. 20CS31001" value="${escapeHTML(sub?.code || '')}"></div>
+      <div class="wizard-field"><label class="wizard-label" for="res-credits-in">Credits</label>
+        <input id="res-credits-in" class="cute-input" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="e.g. 3" value="${sub ? escapeHTML(String(sub.credits)) : ''}"></div>
+      <div class="wizard-field full"><label class="wizard-label" for="res-name">Subject name</label>
+        <input id="res-name" class="cute-input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Machine Learning" value="${escapeHTML(sub?.name || '')}"></div>
+      <div class="wizard-field full"><label class="wizard-label" for="res-grade-in">Grade</label>
+        <select id="res-grade-in" class="cute-input">${Object.entries(GRADE_POINTS).map(([g, p]) => `<option value="${escapeHTML(g)}" ${g === (sub?.grade || 'A') ? 'selected' : ''}>${escapeHTML(g)} (${p} points)</option>`).join('')}</select></div>
+    </div>`,
+    sub ? 'Save' : 'Add subject',
+    m => {
+      const code = m.querySelector('#res-code').value.trim().toUpperCase();
+      const name = m.querySelector('#res-name').value.trim();
+      const creditsRaw = m.querySelector('#res-credits-in').value.trim();
+      const credits = Number(creditsRaw);
+      const grade = m.querySelector('#res-grade-in').value;
+      if (!code) return 'Enter a subject code';
+      if (!name) return 'Enter a subject name';
+      if (!creditsRaw || !Number.isFinite(credits) || credits <= 0) return 'Credits must be a positive number';
+      if (credits > 30) return 'Credits look too high (max 30)';
+      if (!(grade in GRADE_POINTS)) return 'Choose a grade from the list';
+      if (sem.subjects.some(s => s !== sub && s.code.toUpperCase() === code)) return `${code} is already in Semester ${sem.sem}`;
+      if (sub) Object.assign(sub, { code, name, credits, grade });
+      else sem.subjects.push({ id: _resId(), code, name, credits, grade });
+      resOpen.add(sem.id);
+      if (!saveResults()) return 'Could not save on this device';
+      renderResults(); showToast(sub ? `${code} updated` : `${code} added`, 'success'); return null;
+    });
+}
+
+function deleteSubjectResult(semId, subId) {
+  const sem = semResults.semesters.find(s => s.id === semId); if (!sem) return;
+  const sub = sem.subjects.find(s => s.id === subId); if (!sub) return;
+  _resDialog(`Delete ${escapeHTML(sub.code)}?`, 'delete',
+    `<p style="color:var(--muted);line-height:1.5">This removes <strong style="color:var(--text)">${escapeHTML(sub.code)} · ${escapeHTML(sub.name)}</strong> (${fmtNum(Number(sub.credits))} credits, grade ${escapeHTML(sub.grade)}) from Semester ${sem.sem}. SGPA and CGPA will be recalculated.</p>`,
+    'Delete subject',
+    () => {
+      sem.subjects = sem.subjects.filter(s => s.id !== subId);
+      if (!saveResults()) return 'Could not save on this device';
+      renderResults(); showToast(`${sub.code} deleted`, 'info'); return null;
+    }, true);
+}
+
+// ── Backup ──
+function exportResults() {
+  const payload = { app: 'nagaraju-attendance', type: 'semResults', version: 1, exported_at: new Date().toISOString(), semesters: semResults.semesters };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  a.download = 'nagaraju_results_' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+  showToast('Results exported', 'success');
+}
+function _validateResults(data) {
+  const sems = Array.isArray(data) ? data : data?.semesters;
+  if (!Array.isArray(sems)) throw new Error('No "semesters" list found');
+  const seen = new Set();
+  return sems.map((s, i) => {
+    const n = parseInt(s.sem);
+    if (!(n >= 1 && n <= MAX_SEMESTERS)) throw new Error(`Semester #${i + 1}: number must be 1–${MAX_SEMESTERS}`);
+    if (seen.has(n)) throw new Error(`Semester ${n} appears twice`);
+    seen.add(n);
+    if (!Array.isArray(s.subjects)) throw new Error(`Semester ${n}: subjects list missing`);
+    const codes = new Set();
+    return { id: typeof s.id === 'string' && s.id ? s.id : _resId(), sem: n, subjects: s.subjects.map((x, j) => {
+      const code = String(x.code || '').trim().toUpperCase(), name = String(x.name || '').trim(), credits = Number(x.credits), grade = String(x.grade);
+      if (!code || !name) throw new Error(`Semester ${n}, subject #${j + 1}: code and name are required`);
+      if (!(credits > 0)) throw new Error(`Semester ${n}, ${code}: credits must be a positive number`);
+      if (!(grade in GRADE_POINTS)) throw new Error(`Semester ${n}, ${code}: unknown grade "${grade}"`);
+      if (codes.has(code)) throw new Error(`Semester ${n}: duplicate subject code ${code}`);
+      codes.add(code);
+      return { id: typeof x.id === 'string' && x.id ? x.id : _resId(), code, name, credits, grade };
+    }) };
+  });
+}
+function importResults() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json,application/json';
+  input.onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    let sems;
+    try { sems = _validateResults(JSON.parse(await file.text())); }
+    catch (err) { showToast('Invalid results file: ' + err.message, 'error'); return; }
+    const subjects = sems.reduce((n, s) => n + s.subjects.length, 0);
+    const existing = semResults.semesters.length;
+    _resDialog('Import results?', 'upload',
+      `<p style="color:var(--muted);line-height:1.5">The file has <strong style="color:var(--text)">${sems.length} semester${sems.length !== 1 ? 's' : ''}</strong> and ${subjects} subject${subjects !== 1 ? 's' : ''}.${existing ? ` This <strong style="color:var(--text)">replaces</strong> the ${existing} semester${existing !== 1 ? 's' : ''} currently saved on this device.` : ''} Attendance data is not affected.</p>`,
+      'Import',
+      () => {
+        semResults = { version: 1, semesters: sems };
+        resOpen.clear();
+        if (!saveResults()) return 'Could not save on this device';
+        renderResults(); showToast(`Imported ${sems.length} semester${sems.length !== 1 ? 's' : ''}`, 'success'); return null;
+      }, existing > 0);
+  };
+  input.click();
+}
+
+loadResults();
 
 // ══════════════════════════════════════════
 //  TOAST
