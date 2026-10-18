@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.nag_attendance.twa",
+      "sha256_cert_fingerprints": ["05:C9:4E:19:EA:AC:08:34:57:8D:68:96:AD:01:5E:BC:43:1E:B2:B5:74:21:26:33:81:7A:77:CB:5D:8D:5A:66"]
+    }
+  }
+]
