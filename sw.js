@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nagaraju-attendance-v5';
+const CACHE_NAME = 'nagaraju-attendance-v6';
 const ASSETS = [
   './',
   './index.html',
