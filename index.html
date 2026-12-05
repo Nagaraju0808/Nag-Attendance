@@ -2064,7 +2064,9 @@ function _wizardStep2HTML() {
 }
 
 function _subjectRowHTML(s, i) {
-  const colorOpts = PRESET_COLORS.map(c =>
+  // A subject's own colour must stay selectable, otherwise the dropdown silently falls back to the first preset.
+  const palette = PRESET_COLORS.includes(s.color) || !s.color ? PRESET_COLORS : [s.color, ...PRESET_COLORS];
+  const colorOpts = palette.map(c =>
     `<option value="${c}" ${s.color===c?'selected':''} style="background:${c};color:#000">${c}</option>`
   ).join('');
   return `<tr id="sub-row-${i}">
