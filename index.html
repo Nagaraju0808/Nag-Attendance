@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#26306B" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10142A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1B6E66" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1211" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +21,7 @@
     var t = localStorage.getItem('nagaraju_theme');
     if (t === 'light' || t === 'dark') {
       document.documentElement.setAttribute('data-theme', t);
-      var c = t === 'dark' ? '#10142A' : '#26306B';
+      var c = t === 'dark' ? '#0F1211' : '#1B6E66';
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); });
     }
   } catch (e) {}
@@ -29,41 +29,41 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
-/* ═══════════ Tokens: "Register ink" ═══════════ */
+/* ═══════════ Tokens: "Open register" (editorial greeting style) ═══════════ */
 :root{
-  --bg:#F2F4F8; --card:#FFFFFF; --card-2:#F7F8FB; --line:#E2E5EE;
-  --text:#161B33; --muted:#5A6180;
-  --ink:#26306B; --ink-soft:#E6E8F5; --on-ink:#FFFFFF;
-  --mari:#E8A317;
-  --safe:#1F8A5B; --safe-bg:#E3F3EA;
-  --warn:#C77B0A; --warn-bg:#FBF0DC;
-  --risk:#C8423B; --risk-bg:#FBE6E4;
-  --radius:14px;
+  --bg:#FFFFFF; --card:#F6F7F4; --card-2:#ECEEE8; --raised:#FFFFFF; --line:#E4E7E0; --rule:#EDEFE9;
+  --text:#1F201D; --muted:#626560;
+  --ink:#1B6E66; --ink-soft:#DDEEEA; --on-ink:#FFFFFF;
+  --mari:#D9961A;
+  --safe:#2E7D32; --safe-bg:#E1F2E3;
+  --warn:#B45F0A; --warn-bg:#FBF0DC;
+  --risk:#B42318; --risk-bg:#FCE9E6;
+  --radius:22px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#10142A; --card:#181E3A; --card-2:#20284A; --line:#2B3459;
-    --text:#E8EBF7; --muted:#9AA2C4;
-    --ink:#8F9CFF; --ink-soft:#252E58; --on-ink:#10142A;
+    --bg:#0F1211; --card:#171B19; --card-2:#222825; --raised:#1D2220; --line:#2B322F; --rule:#242A27;
+    --text:#ECEFE9; --muted:#9BA49E;
+    --ink:#5FC9B9; --ink-soft:#1B3833; --on-ink:#0B1411;
     --mari:#F2B84B;
-    --safe:#4CC38A; --safe-bg:#173A2C;
+    --safe:#5CC98A; --safe-bg:#183626;
     --warn:#F0A84A; --warn-bg:#3A2C14;
     --risk:#F07068; --risk-bg:#3D1C20;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#10142A; --card:#181E3A; --card-2:#20284A; --line:#2B3459;
-  --text:#E8EBF7; --muted:#9AA2C4;
-  --ink:#8F9CFF; --ink-soft:#252E58; --on-ink:#10142A;
+  --bg:#0F1211; --card:#171B19; --card-2:#222825; --raised:#1D2220; --line:#2B322F; --rule:#242A27;
+  --text:#ECEFE9; --muted:#9BA49E;
+  --ink:#5FC9B9; --ink-soft:#1B3833; --on-ink:#0B1411;
   --mari:#F2B84B;
-  --safe:#4CC38A; --safe-bg:#173A2C;
+  --safe:#5CC98A; --safe-bg:#183626;
   --warn:#F0A84A; --warn-bg:#3A2C14;
   --risk:#F07068; --risk-bg:#3D1C20;
   color-scheme:dark;
@@ -75,7 +75,8 @@
   --warn-text:color-mix(in srgb,var(--warn) 70%,var(--text));
   --risk-text:color-mix(in srgb,var(--risk) 70%,var(--text));
   --sidebar:240px; --tabbar-h:64px; --topbar-h:60px;
-  --font:'Manrope',system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:'Instrument Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   /* legacy aliases so any remaining old variable names map onto the new tokens */
   --primary:var(--ink); --present:var(--safe); --absent:var(--risk); --warning:var(--warn);
   --text2:var(--muted); --border:var(--line); --glass:var(--card-2); --glass2:var(--ink-soft);
@@ -366,7 +367,7 @@ a{color:var(--ink)}
 
 /* ═══════════ Timetable ═══════════ */
 .table-scroll,.timetable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;max-width:100%}
-.timetable-table{width:100%;border-collapse:collapse;min-width:700px}
+.timetable-table{width:100%;border-collapse:collapse;min-width:780px}
 .timetable-table th{padding:10px 12px;text-align:center;background:var(--card-2);color:var(--muted);font-size:0.8rem;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
 .timetable-table th small{display:block;font-weight:600;font-size:0.72rem}
 .timetable-table td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);font-size:0.86rem;font-weight:600}
@@ -759,6 +760,218 @@ a{color:var(--ink)}
   .heatmap-day-labels span{height:12px;line-height:12px;font-size:0.62rem;width:24px}
   .heatmap-months{margin-left:32px;font-size:0.68rem}
 }
+/* ═══════════════════════════════════════════════════════════════
+   Open register: editorial layer
+   White ground, one tonal panel layer, serif greeting, teal on data.
+   ═══════════════════════════════════════════════════════════════ */
+body{font-weight:400;letter-spacing:-0.003em}
+.serif,.page-title,.hero-pct{font-family:var(--serif);font-weight:400}
+
+/* Shell: labelled sidebar on the page ground, no top bar chrome */
+#sidebar{background:var(--bg);border-right:0}
+.sidebar-logo{border-bottom:0;padding:26px 22px 14px}
+.brand-mark{background:none;color:var(--ink);width:40px;height:40px;border-radius:0}
+.brand-mark svg{display:block}
+.brand-mark .mark-arc{transition:stroke-dasharray 1s var(--ease-out)}
+.brand-name{font-weight:600;font-size:1rem;letter-spacing:-0.01em}
+.sidebar-bottom{border-top:0}
+.nav-section{position:relative;gap:2px;padding:10px 12px}
+.nav-label{font-weight:500;font-size:0.8rem;padding:20px 12px 6px}
+.nav-item{position:relative;z-index:1;min-height:40px;border-radius:10px;font-weight:500;font-size:0.94rem}
+.nav-item:hover{background:none;color:var(--text)}
+.nav-item.active{background:none;color:var(--text);font-weight:600}
+.nav-item.active .ms{color:var(--ink)}
+#nav-pill{position:absolute;left:12px;right:12px;top:0;height:40px;border-radius:12px;background:var(--card-2);z-index:0;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.3,1),height .3s,opacity .2s}
+#nav-pill.ready{opacity:1}
+.student-avatar{background:var(--ink-soft);color:var(--ink);font-weight:600}
+.sem-badge-sidebar{background:var(--card);border:0;border-radius:14px}
+#topbar{background:var(--bg);border-bottom:0;position:sticky}
+.topbar-sem{font-weight:500}
+.icon-btn:hover{background:var(--card);border-color:transparent}
+#bottom-nav{background:var(--bg);border-top:1px solid var(--line)}
+.bnav-item{font-weight:500}
+
+/* Titles: the greeting is a serif h1 */
+.page-header{margin:28px 0 26px}
+.page-title{font-size:clamp(2.1rem,4.2vw,3rem);line-height:1.04;letter-spacing:-0.02em;max-width:18ch;text-wrap:balance}
+.page-title.greet{max-width:20ch}
+.page-title .fact{white-space:nowrap}
+.page-sub{font-size:1rem;margin-top:10px}
+.greet .w{display:inline-block}
+.section.entering .greet .w{animation:wordIn .8s var(--ease-out) both;animation-delay:calc(var(--k,0) * 70ms + 80ms)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.5em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* Panels: one tonal layer, no border, no shadow */
+.card{background:var(--card);border:0;border-radius:var(--radius);padding:24px}
+.section-h{font-size:0.95rem;font-weight:600}
+.section-h .ms{color:var(--muted);font-size:20px}
+.card-sub,.page-sub{color:var(--muted)}
+.dash-grid,.grid-2,.grid-3{gap:16px}
+.insight-box,.subcard,.confirm-section,.archive-stat{background:var(--raised);border:0;border-radius:16px}
+
+/* Controls: pills; the primary action is the only filled teal */
+.btn,.save-btn,.holiday-toggle-btn,.undo-day-link,.undo-confirm-no,.undo-confirm-yes,.day-chip,.tab-btn,.copy-btn,.holiday-mgmt-remove{border-radius:999px;font-weight:500}
+.btn{background:var(--card-2);border-color:transparent}
+.btn:hover{background:color-mix(in srgb,var(--card-2) 82%,var(--text));border-color:transparent}
+.btn-primary{background:var(--ink);color:var(--on-ink)}
+.btn-primary:hover{background:color-mix(in srgb,var(--ink) 88%,var(--text));opacity:1}
+.btn-soft,.btn-purple{background:var(--ink-soft);color:var(--ink)}
+.btn-soft:hover,.btn-purple:hover{background:color-mix(in srgb,var(--ink-soft) 80%,var(--ink));border-color:transparent}
+.btn-danger{background:var(--risk-bg);color:var(--risk-text)}
+.save-btn{background:var(--ink);color:var(--on-ink);font-weight:500}
+.holiday-toggle-btn,.undo-day-link,.copy-btn,.holiday-mgmt-remove,.undo-confirm-no{background:var(--card-2);border-color:transparent}
+.day-chip,.tab-btn{background:var(--card-2);border-color:transparent;font-weight:500}
+.day-chip.active{background:var(--ink);color:var(--on-ink)}
+.tab-btn.active{background:var(--ink-soft);color:var(--ink)}
+.date-input,.cute-input,.init-row input,.res-grade,.sub-table input,.sub-table select{background:var(--raised);border:1px solid var(--line);border-radius:12px}
+.date-input:focus,.cute-input:focus{border-color:var(--ink)}
+.day-label{background:var(--ink-soft);border-radius:999px;font-weight:500}
+.chip,.date-pill,.code-tag,.period-subject-tag{border:0;font-weight:500;background:var(--card-2)}
+.chip-safe{background:var(--safe-bg)} .chip-warn{background:var(--warn-bg)} .chip-risk{background:var(--risk-bg)} .chip-ink{background:var(--ink-soft)}
+.seg{border:0;background:var(--card-2);border-radius:999px;padding:3px;gap:2px}
+.seg button{border-radius:999px;min-width:44px;font-weight:500}
+.seg button + button,.att-btn + .att-btn{border-left:0}
+.seg button.on-p,.att-btn.present-btn.active{background:var(--safe);color:var(--raised)}
+.seg button.on-a,.att-btn.absent-btn.active{background:var(--risk);color:var(--raised)}
+.att-btn{border-radius:999px}
+.undo-period-btn,.holiday-modal-close,.sub-table .del-btn,.tt-rem-btn{border-radius:999px;background:var(--card-2);border-color:transparent}
+.toggle-slider{background:var(--card-2)}
+.toggle-switch input:checked + .toggle-slider{background:var(--ink)}
+.toggle-slider::before{background:var(--raised)}
+
+/* Hero: serif figure on the left, the three counts on the right */
+.hero{padding:32px 36px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:56px;align-items:start}
+.hero > *{grid-column:1}
+.hero-top{display:block}
+.hero-top .chip{position:absolute;top:24px;right:28px}
+.hero{position:relative}
+.hero-label{font-weight:500}
+.hero-pct{font-size:clamp(5rem,9vw,7.5rem);line-height:.95;letter-spacing:-0.035em;margin-top:8px}
+.hero-pct small{font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--muted)}
+.hero-verdict{font-weight:500;font-size:1.05rem}
+.meter{height:10px;border:0;background:var(--card-2);margin-top:22px}
+.meter-fill{background:var(--ink)}
+.meter-fill.bg-warn{background:var(--warn)} .meter-fill.bg-risk{background:var(--risk)}
+.meter-mark{top:-7px;bottom:-7px;width:2px;margin-left:-1px;background:var(--text);opacity:.8}
+.meter-legend .l75{color:var(--text);font-weight:600}
+.hero-stats{grid-column:2;grid-row:1 / span 5;display:flex;flex-direction:column;gap:0;border:0;margin:34px 0 0;padding:0}
+.hero-stat{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hero-stat:last-child{border-bottom:0}
+.hero-stat b{order:2;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1}
+.hero-stat span{order:1;font-size:1rem;font-weight:500;color:var(--text)}
+
+/* Lists sit as one white sheet inside the tonal panel */
+.subj-list,.today-list,.period-list,.history-list,.tt-list,.holiday-mgmt-list{border:0;background:var(--raised);border-radius:18px}
+.subj-row,.today-row,.period-item,.history-item,.tt-item,.holiday-mgmt-item,.set-row,.notif-option,.insight-subject-row,.kbd-row{border-bottom-color:var(--rule)}
+.period-item{background:var(--raised)}
+.subj-row{padding:14px 18px}
+.subj-name{font-weight:500}
+.subj-pct,.streak-count,.insight-num,.subject-stat .val,.archive-stat .val,.sem-current{font-weight:500}
+.subj-bar{height:6px;background:var(--card-2)}
+.subj-bar::after{background:var(--text);opacity:.55}
+.period-num,.tt-p{border-radius:12px;font-weight:600;background:color-mix(in srgb,var(--c,var(--ink)) 14%,var(--raised));color:color-mix(in srgb,var(--c,var(--ink)) 75%,var(--text))}
+.period-item.marked-present .period-num{background:var(--safe-bg);color:var(--safe-text)}
+.period-item.marked-absent .period-num{background:var(--risk-bg);color:var(--risk-text)}
+.period-subject,.tt-item .tt-name,.today-sub{font-weight:500}
+.streak-fire,.goal-day-dot{border-radius:14px}
+.goal-day-dot{border:0}
+.goal-day-dot.g-today{border:2px solid var(--ink)}
+.goal-day-dot.g-holiday{background:var(--raised)}
+.goal-ring-track{stroke:var(--card-2)}
+.goal-ring-center{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+
+/* Timetable: each subject keeps a pale tint of its own hue */
+.table-scroll,.timetable-wrap{border:0;background:var(--raised);border-radius:18px}
+.timetable-table th{background:none;border-bottom:1px solid var(--rule);color:var(--muted);font-weight:500;padding:14px 10px}
+.timetable-table td{border-bottom:1px solid var(--rule);padding:12px 8px;font-weight:500}
+.day-cell{font-weight:600 !important}
+.lunch-td{background:color-mix(in srgb,var(--card) 70%,var(--raised))}
+.sub-cell{--c:var(--ink);padding:8px 12px;border-radius:12px;font-weight:600;background:color-mix(in srgb,var(--c) 13%,var(--raised));color:color-mix(in srgb,var(--c) 78%,var(--text));transition:transform .25s var(--ease-spring)}
+.sub-cell:hover{transform:translateY(-3px) scale(1.04)}
+.live-period-cell{position:relative}
+.live-period-cell::before{content:'';position:absolute;inset:4px;border:2px solid var(--ink);border-radius:14px;pointer-events:none}
+.live-period-cell::after{content:'';position:absolute;inset:4px;border-radius:14px;background:var(--ink);opacity:.35;pointer-events:none;animation:livePing 2.2s ease-out infinite}
+@keyframes livePing{0%{transform:scale(1);opacity:.35}80%,100%{transform:scale(1.18,1.35);opacity:0}}
+.tt-item.live{box-shadow:inset 3px 0 0 var(--ink);background:var(--ink-soft)}
+.tt-item.lunch{background:var(--card)}
+#live-period-badge .chip .ms{animation:dotPulse 1.6s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.55}}
+
+/* Setup wizard quick start */
+.preset-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;margin-bottom:18px;border-radius:18px;background:var(--ink-soft)}
+.preset-title{font-weight:600;font-size:1rem;color:var(--ink)}
+.preset-desc{font-size:0.86rem;color:var(--muted);margin-top:2px;max-width:46ch}
+
+/* Modals, toast, misc */
+.wizard-modal,.end-sem-box,.holiday-modal-box,.edit-tt-box,.confirm-delete-box,.kbd-box{background:var(--raised);border:0;border-radius:26px}
+.wizard-modal .cute-input,.wizard-modal .sub-table input,.wizard-modal .sub-table select{background:var(--card)}
+.wizard-title,.end-sem-box h2,.confirm-delete-box h3,.kbd-box h3,.edit-tt-header h3,.holiday-modal-header h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;letter-spacing:-0.01em}
+.holiday-modal-header,.edit-tt-header{border-bottom:1px solid var(--rule)}
+.wizard-step-dot{border-width:1.5px;font-weight:600}
+.wizard-step-line{height:1.5px}
+.wizard-tt-day{border:0;background:var(--card);border-radius:16px}
+.wizard-tt-day-hd{background:none}
+.toast-item{background:var(--raised);border:0;border-radius:16px;box-shadow:0 10px 34px rgb(0 0 0 / .14)}
+.heatmap-cell{border-radius:4px}
+.heatmap-cell.lvl-0{background:var(--card-2)}
+.danger-zone{border:0;background:var(--risk-bg)}
+.sk-card{background:var(--card);border:0;border-radius:var(--radius)}
+.sk{background:var(--card-2)}
+.sk-sidebar{background:var(--bg);border-right:0}
+.res-sem-head:hover{background:var(--card-2)}
+.res-sgpa b,.res-stats b,.hero-stat b{font-weight:400}
+.res-summary .hero-pct{font-size:clamp(4rem,8vw,5.5rem)}
+
+/* More motion ─────────────────────────────────────────────── */
+/* Timetable: rows slide in, then each subject pops into its cell */
+#section-timetable.entering .timetable-table tbody tr{animation:riseIn .5s var(--ease-out) both;animation-delay:calc(var(--r,0) * 70ms + 120ms)}
+#section-timetable.entering .sub-cell{animation:cellIn .55s var(--ease-spring) both;animation-delay:calc(var(--r,0) * 70ms + var(--c2,0) * 45ms + 260ms)}
+.timetable-table tbody tr:nth-child(1){--r:0}.timetable-table tbody tr:nth-child(2){--r:1}.timetable-table tbody tr:nth-child(3){--r:2}.timetable-table tbody tr:nth-child(4){--r:3}.timetable-table tbody tr:nth-child(5){--r:4}.timetable-table tbody tr:nth-child(6){--r:5}
+.timetable-table td:nth-child(2) .sub-cell{--c2:0}.timetable-table td:nth-child(3) .sub-cell{--c2:1}.timetable-table td:nth-child(4) .sub-cell{--c2:2}.timetable-table td:nth-child(5) .sub-cell{--c2:3}.timetable-table td:nth-child(7) .sub-cell{--c2:4}.timetable-table td:nth-child(8) .sub-cell{--c2:5}.timetable-table td:nth-child(9) .sub-cell{--c2:6}
+/* List rows cascade in */
+.section.entering .subj-row,.section.entering .today-row,.section.entering .period-item,.section.entering .history-item,.section.entering .tt-item{animation:riseIn .5s var(--ease-out) both;animation-delay:calc(var(--j,0) * 40ms + 220ms)}
+.subj-row:nth-child(1),.today-row:nth-child(1),.period-item:nth-child(1),.history-item:nth-child(1),.tt-item:nth-child(1){--j:0}
+.subj-row:nth-child(2),.today-row:nth-child(2),.period-item:nth-child(2),.history-item:nth-child(2),.tt-item:nth-child(2){--j:1}
+.subj-row:nth-child(3),.today-row:nth-child(3),.period-item:nth-child(3),.history-item:nth-child(3),.tt-item:nth-child(3){--j:2}
+.subj-row:nth-child(4),.today-row:nth-child(4),.period-item:nth-child(4),.history-item:nth-child(4),.tt-item:nth-child(4){--j:3}
+.subj-row:nth-child(5),.today-row:nth-child(5),.period-item:nth-child(5),.history-item:nth-child(5),.tt-item:nth-child(5){--j:4}
+.subj-row:nth-child(n+6),.today-row:nth-child(n+6),.period-item:nth-child(n+6),.history-item:nth-child(n+6),.tt-item:nth-child(n+6){--j:5}
+/* Hero: the 75% marker drops and the counts slide in from the side */
+.section.entering .hero-stat{animation:slideIn .6s var(--ease-out) both;animation-delay:calc(var(--s,0) * 90ms + 300ms)}
+.hero-stat:nth-child(2){--s:1}.hero-stat:nth-child(3){--s:2}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.section.entering .brand-mark .mark-arc,.brand-mark:hover .mark-arc{animation:arcDraw 1.2s var(--ease-out) both}
+@keyframes arcDraw{from{stroke-dasharray:0 100}to{stroke-dasharray:75 100}}
+/* Panels lift a little on hover; buttons already press */
+.card{transition:transform .35s var(--ease-out),background .25s}
+@media (hover:hover){.dash-grid > .card:hover,.grid-3 > .card:hover{transform:translateY(-2px)}}
+/* Cards below the fold rise as they scroll into view (where the browser supports scroll timelines) */
+@supports (animation-timeline: view()){
+  .section.active:not(.entering) .card{animation:scrollRise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes scrollRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero{column-gap:36px}
+}
+@media (max-width:860px){
+  #bottom-nav{background:var(--bg)}
+  .page-header{margin:18px 0 20px}
+  .page-title{font-size:2.1rem}
+  .hero{display:block;padding:24px}
+  .hero-top .chip{position:static;margin-bottom:8px}
+  .hero-pct{font-size:5.2rem}
+  .hero-stats{margin:22px 0 0}
+  .hero-stat b{font-size:2.1rem}
+  .card{padding:20px;border-radius:20px}
+}
+@media (max-width:420px){
+  .hero-pct{font-size:4.8rem}
+  .hero-stat b{font-size:1.9rem}
+  .page-title{font-size:1.9rem}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
   .sk::after,#refresh-indicator .ms{animation:none !important}
@@ -793,7 +1006,7 @@ a{color:var(--ink)}
 <!-- Sidebar (laptop) -->
 <nav id="sidebar" aria-label="Main navigation">
   <div class="sidebar-logo">
-    <div class="brand-mark"><span class="ms fill" aria-hidden="true">fact_check</span></div>
+    <div class="brand-mark"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><circle class="mark-arc" cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 20 20)"/><path d="M14.5 20.5l4 4 7.5-8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div>
       <div class="brand-name">Nagaraju<br>Attendance</div>
       <div class="brand-sub">GCET · CSE-DS · B-Section</div>
@@ -817,7 +1030,7 @@ a{color:var(--ink)}
       <div class="student-avatar" aria-hidden="true">NR</div>
       <div>
         <div class="student-name">Nagaraju</div>
-        <div class="student-roll">II B.Tech · B1 batch</div>
+        <div class="student-roll">III B.Tech · B1 batch</div>
       </div>
     </div>
     <div class="sem-badge-sidebar" id="sidebar-sem-badge"><span class="sk sk-line" style="width:100%;margin:0"></span></div>
@@ -828,7 +1041,7 @@ a{color:var(--ink)}
 <main id="main">
 <header id="topbar">
   <div class="topbar-inner">
-    <div class="topbar-brand"><div class="brand-mark"><span class="ms fill" aria-hidden="true">fact_check</span></div><span>Attendance</span></div>
+    <div class="topbar-brand"><div class="brand-mark"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><circle class="mark-arc" cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 20 20)"/><path d="M14.5 20.5l4 4 7.5-8.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Attendance</span></div>
     <div class="topbar-sem" id="topbar-sem"></div>
     <div class="topbar-spacer"></div>
     <span id="refresh-indicator" role="status"><span class="ms" aria-hidden="true">progress_activity</span><span>Updating</span></span>
@@ -843,7 +1056,7 @@ a{color:var(--ink)}
 <section id="section-dashboard" class="section active" aria-labelledby="dash-title">
   <div class="page-header">
     <div>
-      <h1 class="page-title" id="dash-title">Welcome back, Nagaraju</h1>
+      <h1 class="page-title greet" id="dash-title">Welcome back, Nagaraju</h1>
       <p class="page-sub" id="dash-date"></p>
       <div id="live-period-badge"></div>
     </div>
@@ -1017,6 +1230,7 @@ a{color:var(--ink)}
             <th>Lunch<small>12:40–1:30</small></th>
             <th>P5<small>01:30–02:25</small></th>
             <th>P6<small>02:25–03:20</small></th>
+            <th>P7<small>7:00–8:00 PM</small></th>
           </tr>
         </thead>
         <tbody id="timetable-body"></tbody>
@@ -1343,6 +1557,21 @@ function isEntering(page) { return !!document.getElementById('section-' + page)?
 function indexEnterCards(page) {
   document.getElementById('section-' + page)?.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', Math.min(i, 8)));
 }
+// A single pill slides between sidebar items instead of each item switching its own background.
+function moveNavPill() {
+  const box = document.querySelector('#sidebar .nav-section');
+  const on = box && box.querySelector('.nav-item.active');
+  if (!on) return;
+  let pill = document.getElementById('nav-pill');
+  if (!pill) { pill = document.createElement('span'); pill.id = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); box.prepend(pill); }
+  if (!on.offsetHeight) return;
+  pill.style.height = on.offsetHeight + 'px';
+  pill.style.transform = `translateY(${on.offsetTop}px)`;
+  pill.classList.add('ready');
+}
+window.addEventListener('resize', () => moveNavPill());
+if (window.ResizeObserver) document.addEventListener('DOMContentLoaded', () => { const b = document.querySelector('#sidebar .nav-section'); if (b) new ResizeObserver(() => moveNavPill()).observe(b); });
+
 function playEnter(page) {
   const sec = document.getElementById('section-' + page);
   if (!sec || prefersReducedMotion()) return;
@@ -1452,7 +1681,42 @@ const FALLBACK_TIMETABLE = {
   Saturday:  [{period:1,time:'09:00-09:55',subject:'WT'},{period:2,time:'09:55-10:50',subject:'CAALP'},{period:3,time:'10:50-11:45',subject:'WT_LAB'},{period:4,time:'11:45-12:40',subject:'WT_LAB'}],
 };
 
-const PERIOD_TIMES = {1:'09:00-09:55',2:'09:55-10:50',3:'10:50-11:45',4:'11:45-12:40',5:'01:30-02:25',6:'02:25-03:20'};
+const PERIOD_TIMES = {1:'09:00-09:55',2:'09:55-10:50',3:'10:50-11:45',4:'11:45-12:40',5:'01:30-02:25',6:'02:25-03:20',7:'07:00-08:00 PM'};
+const PERIOD_NUMS  = [1,2,3,4,5,6,7];
+const PERIOD_TIMES_JS = "({1:'09:00-09:55',2:'09:55-10:50',3:'10:50-11:45',4:'11:45-12:40',5:'01:30-02:25',6:'02:25-03:20',7:'07:00-08:00 PM'})";
+
+// ── III B.Tech II-Semester · B-Section · A.Y. 2026-27 (timetable v01, w.e.f. 07-12-2026) ──
+// Lab periods follow the B1 batch (24R11A6766 – 24R11A67A0). Training blocks are not subjects, so they are left out.
+// Professional Ethics is online (Wed & Thu, 7–8 PM) and sits in a 7th evening slot.
+const SEM_PRESET = (() => {
+  const subjects = [
+    { key:'CN',      name:'Computer Networks',                     code:'20CS32004', faculty:'Mr.T.Satyendra',                     color:'#1b6e66', pw:3 },
+    { key:'ML',      name:'Machine Learning',                      code:'20CS32005', faculty:'Mrs.B.Jyothi',                       color:'#b4532a', pw:3 },
+    { key:'SE',      name:'Software Engineering (PE-II)',          code:'20CS32017', faculty:'Mrs.A.Jayasree',                     color:'#3f5fb0', pw:3 },
+    { key:'HCI',     name:'Human Computer Interaction (PE-III)',   code:'20CS32025', faculty:'Mr.R.Rajashekar',                    color:'#8a4fa0', pw:3 },
+    { key:'GB',      name:'Green Buildings (OE-II)(CE)',           code:'20CE32071', faculty:'Mr.N.Srikanth',                      color:'#4f8a3c', pw:2 },
+    { key:'CN_LAB',  name:'Computer Networks Lab',                 code:'20CS32L03', faculty:'Mr.T.Satyendra / Mrs.N.Madhavi',     color:'#2a8f9d', pw:2 },
+    { key:'ML_LAB',  name:'Machine Learning Lab',                  code:'20CS32L04', faculty:'Mrs.B.Jyothi / Mrs.B.Neelima',       color:'#c47a1d', pw:2 },
+    { key:'PCS_LAB', name:'Professional Communication Skills Lab', code:'20EN32L01', faculty:'Dr.Swagatha Ray / Dr.Ashutosh Patro', color:'#c0476b', pw:2 },
+    { key:'LR_II',   name:'Logical Reasoning-II',                  code:'20MA32P01', faculty:'Dr.Rituparna Roy',                   color:'#6b6f2a', pw:4 },
+    { key:'PE',      name:'Professional Ethics (Online)',          code:'20MB32M04', faculty:'Mrs.N.Madhavi',                      color:'#5a6180', pw:2 },
+  ];
+  const grid = {
+    Monday:    [[1,'LR_II'],[2,'LR_II'],[3,'SE'],[4,'CN']],
+    Tuesday:   [[5,'ML'],[6,'CN']],
+    Wednesday: [[1,'ML'],[2,'GB'],[3,'CN_LAB'],[4,'CN_LAB'],[7,'PE']],
+    Thursday:  [[5,'ML_LAB'],[6,'ML_LAB'],[7,'PE']],
+    Friday:    [[1,'PCS_LAB'],[2,'PCS_LAB'],[3,'HCI'],[4,'SE'],[5,'LR_II'],[6,'LR_II']],
+    Saturday:  [[1,'SE'],[2,'HCI'],[3,'ML'],[4,'CN'],[5,'HCI'],[6,'GB']],
+  };
+  const timetable = {};
+  Object.entries(grid).forEach(([d, rows]) => { timetable[d] = rows.map(([period, subject]) => ({ period, time: PERIOD_TIMES[period], subject })); });
+  // The preset must agree with the printed "No. of periods" column.
+  const counts = {};
+  Object.values(timetable).flat().forEach(p => { counts[p.subject] = (counts[p.subject] || 0) + 1; });
+  subjects.forEach(sub => console.assert(counts[sub.key] === sub.pw, 'SEM_PRESET periods mismatch for ' + sub.key, counts[sub.key], sub.pw));
+  return { name:'III B.Tech Sem 2 (2026-27)', start_date:'2026-12-07', end_date:'', subjects, timetable };
+})();
 const WEEK_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const LS_ACTIVE_SEM  = 'nagaraju_active_sem_id';
 const LS_WIZARD_DRAFT = 'nagaraju_wizard_draft';
@@ -1728,6 +1992,13 @@ function _wizardBack() { wizardStep--; _renderWizardStep(); }
 // Step 1 — Semester Info
 function _wizardStep1HTML() {
   return `
+  <div class="preset-card">
+    <div>
+      <div class="preset-title">III B.Tech II-Semester · B-Section · 2026-27</div>
+      <div class="preset-desc">Timetable v01, effective 07 Dec 2026. Fills in the 10 subjects, their faculty and every period, with labs set for the B1 batch.</div>
+    </div>
+    <button class="btn btn-primary" onclick="_applySemPreset()">${ic('auto_awesome')} Use this timetable</button>
+  </div>
   <div class="wizard-field">
     <label class="wizard-label" for="w-sem-name">Semester name</label>
     <input id="w-sem-name" class="cute-input" type="text" placeholder="e.g. III B.Tech Sem 1 (2026-27)" value="${wizardDraft.name}">
@@ -1754,6 +2025,15 @@ function _wizardNext1() {
   if (sd >= ed) { showToast('End date must be after start date', 'error'); return; }
   wizardDraft.name = name; wizardDraft.start_date = sd; wizardDraft.end_date = ed;
   _saveWizardDraft(); wizardStep++; _renderWizardStep();
+}
+
+function _applySemPreset() {
+  wizardDraft = JSON.parse(JSON.stringify(SEM_PRESET));
+  _saveWizardDraft();
+  _renderWizardStep();
+  const end = document.getElementById('w-end-date');
+  if (end) end.focus();
+  showToast('Timetable loaded. Add the semester end date to continue.', 'success');
 }
 
 // Step 2 — Subjects
@@ -1784,7 +2064,9 @@ function _wizardStep2HTML() {
 }
 
 function _subjectRowHTML(s, i) {
-  const colorOpts = PRESET_COLORS.map(c =>
+  // A subject's own colour must stay selectable, otherwise the dropdown silently falls back to the first preset.
+  const palette = PRESET_COLORS.includes(s.color) || !s.color ? PRESET_COLORS : [s.color, ...PRESET_COLORS];
+  const colorOpts = palette.map(c =>
     `<option value="${c}" ${s.color===c?'selected':''} style="background:${c};color:#000">${c}</option>`
   ).join('');
   return `<tr id="sub-row-${i}">
@@ -1877,7 +2159,7 @@ function _wizardStep3HTML() {
         ${(wizardDraft.timetable[day]||[]).map((p,i) => _ttPeriodRowHTML(day,i,p,subOpts)).join('')}
       </div>
     </div>`).join('')}
-  <p style="font-size:0.8rem;color:var(--muted);margin-top:10px">Period times are fixed: P1=09:00, P2=09:55, P3=10:50, P4=11:45, P5=01:30, P6=02:25</p>`;
+  <p style="font-size:0.8rem;color:var(--muted);margin-top:10px">Period times are fixed: P1=09:00, P2=09:55, P3=10:50, P4=11:45, P5=01:30, P6=02:25, P7=7:00 PM (online)</p>`;
   return html;
 }
 
@@ -1889,12 +2171,12 @@ function _ttPeriodRowHTML(day, i, p, subOpts) {
     // Update selection
     subOpts = subOpts.replace(new RegExp(`value="${p.subject}"`), `value="${p.subject}" selected`);
   }
-  const periodOpts = [1,2,3,4,5,6].map(n =>
+  const periodOpts = PERIOD_NUMS.map(n =>
     `<option value="${n}" ${p.period===n?'selected':''}>${n}</option>`
   ).join('');
   return `<div class="wizard-tt-period-row" id="tt-row-${day}-${i}">
     <span style="font-size:0.85rem;color:var(--muted);font-weight:700;width:16px">P</span>
-    <select onchange="wizardDraft.timetable['${day}'][${i}].period=parseInt(this.value);wizardDraft.timetable['${day}'][${i}].time=({1:'09:00-09:55',2:'09:55-10:50',3:'10:50-11:45',4:'11:45-12:40',5:'01:30-02:25',6:'02:25-03:20'})[parseInt(this.value)]||''" style="width:60px">${periodOpts}</select>
+    <select onchange="wizardDraft.timetable['${day}'][${i}].period=parseInt(this.value);wizardDraft.timetable['${day}'][${i}].time=${PERIOD_TIMES_JS}[parseInt(this.value)]||''" style="width:60px">${periodOpts}</select>
     <select onchange="wizardDraft.timetable['${day}'][${i}].subject=this.value" style="flex:1">${subOpts}</select>
     <button class="tt-rem-btn" onclick="_removeTTPeriod('${day}',${i})" aria-label="Remove period">${ic('close')}</button>
   </div>`;
@@ -1903,7 +2185,7 @@ function _ttPeriodRowHTML(day, i, p, subOpts) {
 function _addTTPeriod(day) {
   if (!wizardDraft.timetable[day]) wizardDraft.timetable[day] = [];
   const usedPeriods = wizardDraft.timetable[day].map(p => p.period);
-  const nextPeriod  = [1,2,3,4,5,6].find(n => !usedPeriods.includes(n)) || 1;
+  const nextPeriod  = PERIOD_NUMS.find(n => !usedPeriods.includes(n)) || 1;
   wizardDraft.timetable[day].push({ period: nextPeriod, time: PERIOD_TIMES[nextPeriod], subject: '' });
   const idx = wizardDraft.timetable[day].length - 1;
   const subOpts = `<option value="">— None —</option>` +
@@ -2248,7 +2530,8 @@ function updateLiveIndicators() {
     4: { s: 11*60+45, e: 12*60+40 },
     lunch: { s: 12*60+40, e: 13*60+30 },
     5: { s: 13*60+30, e: 14*60+25 },
-    6: { s: 14*60+25, e: 15*60+20 }
+    6: { s: 14*60+25, e: 15*60+20 },
+    7: { s: 19*60, e: 20*60 }
   };
 
   periods.forEach(p => {
@@ -2266,7 +2549,7 @@ function updateLiveIndicators() {
       badge.innerHTML = `<span class="chip">${ic('lunch_dining')} Lunch break</span>`;
     } else if (nextPeriod) {
       badge.innerHTML = `<span class="chip">${ic('schedule')} Next: P${nextPeriod.period} at ${nextPeriod.time.split('-')[0]}</span>`;
-    } else if (time > bounds[6].e && periods.length > 0) {
+    } else if (periods.length > 0 && time >= Math.max(...periods.map(p => (bounds[p.period]||bounds[6]).e))) {
       badge.innerHTML = `<span class="chip">${ic('task_alt')} Classes done for today</span>`;
     } else {
       badge.innerHTML = '';
@@ -2327,6 +2610,7 @@ function navigate(page) {
     if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
   });
   window.scrollTo(0, 0);
+  moveNavPill();
   playEnter(page);
   if (page === 'dashboard')  renderDashboard();
   if (page === 'mark')       initMarkPage();
@@ -2350,6 +2634,26 @@ const STATUS_META = {
   risk: { label: 'Critical',        icon: 'error' }
 };
 
+// The greeting is the page title: it names the one fact that matters today.
+function renderGreeting(overall, hasData, st) {
+  const now = new Date();
+  const h = now.getHours();
+  const hello = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const fact = hasData ? `${hello}, Nagaraju. You’re at ${overall.pct.toFixed(1)}%.` : `${hello}, Nagaraju.`;
+  const title = document.getElementById('dash-title');
+  const todayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const nToday = (ACTIVE_TIMETABLE[todayName] || []).filter(p => p.period <= 6).length;
+  const date = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('dash-date').textContent = `${date} · ${nToday ? nToday + ' class' + (nToday !== 1 ? 'es' : '') + ' today' : 'no classes today'}`;
+  const key = fact + '|' + st;
+  if (title.dataset.key === key) return;
+  title.dataset.key = key;
+  const words = fact.split(' ');
+  const lastIdx = hasData ? words.length - 1 : -1;
+  title.innerHTML = words.map((w, i) =>
+    `<span class="w${i === lastIdx ? ' fact t-' + st : ''}" style="--k:${i}">${escapeHTML(w)}</span>`).join(' ');
+}
+
 function renderDashboard() {
   checkSemesterExpiry();
   const overall = calcOverall();
@@ -2357,7 +2661,7 @@ function renderDashboard() {
   const hasData = overall.total > 0;
   const st      = statusOf(overall.pct);
 
-  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderGreeting(overall, hasData, st);
 
   // ── Hero ──
   if (hasData) countTo(document.getElementById('stat-total-pct'), 'pct', overall.pct, 2, '<small>%</small>');
@@ -2889,12 +3193,12 @@ function renderTimetable() {
   tbody.innerHTML = days.map(day => {
     const ps = {};
     (ACTIVE_TIMETABLE[day]||[]).forEach(p=>{ ps[p.period]=p.subject; });
-    const cells = [1,2,3,4,5,6].map(p => {
+    const cells = PERIOD_NUMS.map(p => {
       const sub = ps[p];
       if (!sub) return `<td><span class="sub-empty" aria-label="Free">–</span></td>`;
-      return `<td id="tt-cell-${day}-P${p}"><span class="sub-cell" title="${escapeHTML(ACTIVE_SUBJECTS[sub]?.name||sub)}">${shortSubject(sub)}</span></td>`;
+      return `<td id="tt-cell-${day}-P${p}"><span class="sub-cell" style="--c:${escapeHTML(ACTIVE_SUBJECTS[sub]?.color||'')}" title="${escapeHTML(ACTIVE_SUBJECTS[sub]?.name||sub)}">${shortSubject(sub)}</span></td>`;
     });
-    cells.splice(4,0,`<td><span class="lunch-cell">Lunch</span></td>`);
+    cells.splice(4,0,`<td class="lunch-td"><span class="lunch-cell">Lunch</span></td>`);
     return `<tr><td class="day-cell">${day}</td>${cells.join('')}</tr>`;
   }).join('');
 
@@ -2933,7 +3237,7 @@ function renderTimetableMobile() {
     ${periods.length === 0 ? `<div class="empty">No classes on ${ttSelectedDay}</div>` : `<div class="tt-list">${items.map(p => p.lunch
       ? `<div class="tt-item lunch">${ic('lunch_dining')} Lunch · 12:40–1:30</div>`
       : `<div class="tt-item" id="tt-m-${ttSelectedDay}-P${p.period}">
-          <div class="tt-p">P${p.period}</div>
+          <div class="tt-p" style="--c:${escapeHTML(ACTIVE_SUBJECTS[p.subject]?.color||'')}">P${p.period}</div>
           <div style="min-width:0"><div class="tt-name">${escapeHTML(ACTIVE_SUBJECTS[p.subject]?.name || p.subject)}</div><div class="tt-time">${escapeHTML(p.time || PERIOD_TIMES[p.period] || '')} · ${shortSubject(p.subject)}</div></div>
         </div>`).join('')}</div>`}`;
 }
@@ -2988,12 +3292,12 @@ function _editTTBodyHTML() {
 }
 
 function _editTTPeriodRowHTML(day, i, p) {
-  const periodOpts = [1,2,3,4,5,6].map(n =>
+  const periodOpts = PERIOD_NUMS.map(n =>
     `<option value="${n}" ${p.period===n?'selected':''}>${n}</option>`
   ).join('');
   return `<div class="wizard-tt-period-row" id="edit-tt-row-${day}-${i}">
     <span style="font-size:0.85rem;color:var(--muted);font-weight:700;width:16px">P</span>
-    <select onchange="editTTDraft['${day}'][${i}].period=parseInt(this.value);editTTDraft['${day}'][${i}].time=({1:'09:00-09:55',2:'09:55-10:50',3:'10:50-11:45',4:'11:45-12:40',5:'01:30-02:25',6:'02:25-03:20'})[parseInt(this.value)]||''" style="width:60px">${periodOpts}</select>
+    <select onchange="editTTDraft['${day}'][${i}].period=parseInt(this.value);editTTDraft['${day}'][${i}].time=${PERIOD_TIMES_JS}[parseInt(this.value)]||''" style="width:60px">${periodOpts}</select>
     <select onchange="editTTDraft['${day}'][${i}].subject=this.value" style="flex:1">${_editTTSubOpts(p.subject)}</select>
     <button class="tt-rem-btn" onclick="_removeEditTTPeriod('${day}',${i})" aria-label="Remove period">${ic('close')}</button>
   </div>`;
@@ -3002,7 +3306,7 @@ function _editTTPeriodRowHTML(day, i, p) {
 function _addEditTTPeriod(day) {
   if (!editTTDraft[day]) editTTDraft[day] = [];
   const usedPeriods = editTTDraft[day].map(p => p.period);
-  const nextPeriod = [1,2,3,4,5,6].find(n => !usedPeriods.includes(n)) || 1;
+  const nextPeriod = PERIOD_NUMS.find(n => !usedPeriods.includes(n)) || 1;
   editTTDraft[day].push({ period: nextPeriod, time: PERIOD_TIMES[nextPeriod], subject: '' });
   const container = document.getElementById(`edit-tt-${day}`);
   if (container) {
@@ -4196,7 +4500,7 @@ function checkAndNotify() {
 //  THEME TOGGLE (default: follow the device; a manual choice is remembered)
 // ══════════════════════════════════════════
 const THEME_KEY = 'nagaraju_theme';
-const THEME_META = { light: '#26306B', dark: '#10142A' };
+const THEME_META = { light: '#1B6E66', dark: '#0F1211' };
 function getSavedTheme() {
   try { const t = localStorage.getItem(THEME_KEY); return (t === 'light' || t === 'dark') ? t : null; } catch (e) { return null; }
 }
