@@ -765,6 +765,7 @@ a{color:var(--ink)}
    White ground, one tonal panel layer, serif greeting, teal on data.
    ═══════════════════════════════════════════════════════════════ */
 body{font-weight:400;letter-spacing:-0.003em}
+a.btn{text-decoration:none}
 .serif,.page-title,.hero-pct{font-family:var(--serif);font-weight:400}
 
 /* Shell: labelled sidebar on the page ground, no top bar chrome */
@@ -1360,6 +1361,15 @@ body{font-weight:400;letter-spacing:-0.003em}
       <p class="set-row-desc" style="margin-bottom:8px">Classes attended / conducted before you started using the tracker.</p>
       <div id="initial-data-form"></div>
       <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="saveInitialData()"><span class="ms" aria-hidden="true">save</span>Save starting counts</button>
+    </div>
+  </div>
+
+  <!-- Android app -->
+  <div class="card settings-section" id="android-app-card">
+    <div class="section-actions"><span class="section-h"><span class="ms" aria-hidden="true">android</span>Android app</span></div>
+    <div class="set-row">
+      <div><div class="set-row-label">Install the app on your phone</div><div class="set-row-desc">A real app with its own icon that opens full screen. Download the APK, open it, and allow "Install unknown apps" for your browser when Android asks.</div></div>
+      <a class="btn btn-primary" href="nag-attendance.apk" download="nag-attendance.apk"><span class="ms" aria-hidden="true">download</span>Download APK</a>
     </div>
   </div>
 

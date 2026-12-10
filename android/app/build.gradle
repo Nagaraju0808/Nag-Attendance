@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+// Signing comes from android/keystore.properties (not committed) or environment variables.
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+def prop = { String k, String env -> ksProps.getProperty(k) ?: System.getenv(env) }
+
+android {
+    namespace 'app.vercel.nag_attendance'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.vercel.nag_attendance'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        resValue 'string', 'app_name', 'Attendance'
+        manifestPlaceholders = [
+            hostName  : 'nag-attendance.vercel.app',
+            launchUrl : 'https://nag-attendance.vercel.app/'
+        ]
+    }
+
+    signingConfigs {
+        release {
+            def store = prop('storeFile', 'NAG_KEYSTORE')
+            if (store) {
+                storeFile file(store)
+                storePassword prop('storePassword', 'NAG_KEYSTORE_PASSWORD')
+                keyAlias prop('keyAlias', 'NAG_KEY_ALIAS')
+                keyPassword prop('keyPassword', 'NAG_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
