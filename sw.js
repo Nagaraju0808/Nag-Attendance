@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nagaraju-attendance-v6';
+const CACHE_NAME = 'nagaraju-attendance-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,9 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  // The APK download and asset links must never come from the cache
+  if (/\.apk$|assetlinks\.json$/.test(new URL(e.request.url).pathname)) return;
+
   // Always fetch Supabase from network
   if (e.request.url.includes('supabase.co')) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));

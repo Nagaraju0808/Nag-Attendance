@@ -1,10 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.vercel.nag_attendance.twa",
-      "sha256_cert_fingerprints": ["05:C9:4E:19:EA:AC:08:34:57:8D:68:96:AD:01:5E:BC:43:1E:B2:B5:74:21:26:33:81:7A:77:CB:5D:8D:5A:66"]
+      "sha256_cert_fingerprints": [
+        "05:C9:4E:19:EA:AC:08:34:57:8D:68:96:AD:01:5E:BC:43:1E:B2:B5:74:21:26:33:81:7A:77:CB:5D:8D:5A:66"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.nag_attendance",
+      "sha256_cert_fingerprints": [
+        "45:E1:DF:D5:4A:8A:BE:31:32:6C:2D:DB:0B:7A:2D:13:06:5E:8C:42:6E:4D:3A:75:1D:7E:35:50:0D:FC:30:8A"
+      ]
     }
   }
 ]
